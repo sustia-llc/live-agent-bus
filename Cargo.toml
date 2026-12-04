@@ -1,0 +1,25 @@
+[package]
+name = "live_agent_bus"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+description = "Runs a set of named agents on a tokio runtime with a readiness handshake, a start gate, exit policies, dynamic membership and a bounded shutdown"
+repository = "https://github.com/sustia-llc/live-agent-bus"
+readme = "README.md"
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt", "sync", "time", "macros"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+anyhow = "1.0.105"
+tokio = { version = "1.54.1", features = ["test-util", "rt-multi-thread", "macros", "signal"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt"] }
+trybuild = "1.0.126"

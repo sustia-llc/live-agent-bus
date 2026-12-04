@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_WARNINGS: deny
+  RUST_BACKTRACE: 1
+
+jobs:
+  lint:
+    name: fmt + clippy + docstring check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      # Installs the toolchain and components that rust-toolchain.toml names.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: rustfmt
+        run: cargo fmt --all --check
+      - name: clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: no code blocks in docstrings
+        run: |
+          rc=0
+          grep -rnE '(///|//!|/\*\*|/\*!|#\[doc).*(`{3}|~{3})' src/ || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "code block found in a docstring" >&2
+            exit 1
+          fi
+          if [ "$rc" -gt 1 ]; then
+            echo "grep failed with exit code $rc" >&2
+            exit "$rc"
+          fi
+      - name: thiserror derive on Error
+        run: |
+          grep -Pzc '(?m)^#\[derive\([^)]*\bthiserror::Error\b[^)]*\)\][^;{}]*\npub enum Error\b' src/error.rs
+      - name: no print macros
+        run: |
+          rc=0
+          grep -rnE '\b(e?print(ln)?|dbg)!' src tests examples || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "print macro found" >&2
+            exit 1
+          fi
+          if [ "$rc" -gt 1 ]; then
+            echo "grep failed with exit code $rc" >&2
+            exit "$rc"
+          fi
+
+  test:
+    name: tests + examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: taiki-e/install-action@6e06ae492485e6fb46d19b2658b80975e90a0b9e # nextest
+      - name: cargo nextest run
+        run: cargo nextest run --all-targets --locked
+      - name: build examples
+        run: cargo build --examples --locked

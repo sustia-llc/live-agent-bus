@@ -1,0 +1,23 @@
+disallowed-types = [
+    { path = "std::sync::Mutex", reason = "blocking primitive; use tokio::sync or atomics" },
+    { path = "std::sync::RwLock", reason = "blocking primitive; use tokio::sync or atomics" },
+    { path = "std::sync::Condvar", reason = "blocking primitive; use tokio::sync" },
+    { path = "std::sync::Barrier", reason = "blocking primitive; use tokio::sync::Barrier" },
+    { path = "std::sync::Once", reason = "blocking primitive" },
+    { path = "std::sync::OnceLock", reason = "blocking primitive" },
+    { path = "std::sync::LazyLock", reason = "blocking primitive" },
+    { path = "std::sync::mpsc::Sender", reason = "blocking channel; use tokio::sync::mpsc" },
+    { path = "std::sync::mpsc::SyncSender", reason = "blocking channel; use tokio::sync::mpsc" },
+    { path = "std::sync::mpsc::Receiver", reason = "blocking channel; use tokio::sync::mpsc" },
+]
+disallowed-methods = [
+    { path = "std::sync::mpsc::channel", reason = "blocking channel; use tokio::sync::mpsc" },
+    { path = "std::sync::mpsc::sync_channel", reason = "blocking channel; use tokio::sync::mpsc" },
+    { path = "std::thread::spawn", reason = "OS threads are not used; spawn a tokio task" },
+    { path = "std::thread::sleep", reason = "blocks the worker; use tokio::time::sleep" },
+    { path = "std::thread::scope", reason = "OS threads are not used" },
+    { path = "std::thread::Builder::spawn", reason = "OS threads are not used; spawn a tokio task" },
+    { path = "std::thread::Builder::spawn_scoped", reason = "OS threads are not used" },
+    { path = "std::thread::park", reason = "blocks the worker" },
+    { path = "std::thread::park_timeout", reason = "blocks the worker" },
+]
