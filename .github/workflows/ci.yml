@@ -74,3 +74,21 @@ jobs:
         run: cargo nextest run --all-targets --locked
       - name: build examples
         run: cargo build --examples --locked
+
+  wasm-check:
+    name: wasm compile check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - run: rustup target add wasm32-wasip1 wasm32-wasip1-threads wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      # `--lib` only: never `--all-targets` on a wasm target.
+      - name: wasm32-wasip1
+        run: cargo check --lib --locked --target wasm32-wasip1
+      - name: wasm32-wasip1-threads
+        run: cargo check --lib --locked --target wasm32-wasip1-threads
+      - name: wasm32-unknown-unknown
+        run: cargo check --lib --locked --target wasm32-unknown-unknown
