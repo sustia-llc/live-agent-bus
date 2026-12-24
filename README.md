@@ -4,11 +4,11 @@
 
 ## Status
 
-Version `0.1.1`, tagged `v0.1.1`. The crate is not published to crates.io. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Version `0.1.2`, tagged `v0.1.2`. The crate is not published to crates.io. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ```toml
 [dependencies]
-live_agent_bus = { git = "https://github.com/sustia-llc/live-agent-bus", tag = "v0.1.1" }
+live_agent_bus = { git = "https://github.com/sustia-llc/live-agent-bus", tag = "v0.1.2" }
 ```
 
 ## Agents
