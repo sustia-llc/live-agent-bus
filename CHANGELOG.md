@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- The CI job `wasm-check`, which compiles the library with `cargo check --lib --locked` for `wasm32-wasip1`, `wasm32-wasip1-threads` and `wasm32-unknown-unknown`. No test runs on a wasm target.
+
 ## [0.1.1] - 2026-12-23
 
 ### Changed

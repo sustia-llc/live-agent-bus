@@ -131,7 +131,12 @@ cargo fmt --all --check
 cargo clippy --all-targets --locked -- -D warnings
 cargo nextest run --all-targets --locked
 cargo build --examples --locked
+cargo check --lib --locked --target wasm32-wasip1
+cargo check --lib --locked --target wasm32-wasip1-threads
+cargo check --lib --locked --target wasm32-unknown-unknown
 ```
+
+The three `cargo check` lines compile the library for each target. No test runs on a wasm target.
 
 ## License
 
