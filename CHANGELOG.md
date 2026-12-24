@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
+### Changed
+
+- The tokio requirement is `1.55.0`, from `1.54.1`.
+- `Cargo.lock` holds tokio `1.55.0`, thiserror `2.0.24`, tracing `0.1.45`, tracing-subscriber `0.3.24` and trybuild `1.0.128`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added

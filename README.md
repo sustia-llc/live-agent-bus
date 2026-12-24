@@ -4,11 +4,11 @@
 
 ## Status
 
-Version `0.1.0`, tagged `v0.1.0`. The crate is not published to crates.io. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Version `0.1.1`, tagged `v0.1.1`. The crate is not published to crates.io. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ```toml
 [dependencies]
-live_agent_bus = { git = "https://github.com/sustia-llc/live-agent-bus", tag = "v0.1.0" }
+live_agent_bus = { git = "https://github.com/sustia-llc/live-agent-bus", tag = "v0.1.1" }
 ```
 
 ## Agents
@@ -117,7 +117,7 @@ cargo run --example minimal
 ## Requirements
 
 - Rust `1.100` or later.
-- tokio `1.54.1` with the time driver enabled, and tokio-util `0.7.20`.
+- tokio `1.55.0` with the time driver enabled, and tokio-util `0.7.20`.
 - The test suite runs on the current-thread, multi-thread and local runtime flavors.
 
 The library creates no runtime, installs no signal handling, holds no statics and sets no global `tracing` subscriber. It emits `tracing` events.
